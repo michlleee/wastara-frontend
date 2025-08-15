@@ -25,6 +25,7 @@ export default function AddReport() {
   });
 
   const [previewUrl, setPreviewUrl] = useState(null);
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const triggerLocationRequest = () => {
     navigator.geolocation.getCurrentPosition(
@@ -71,12 +72,16 @@ export default function AddReport() {
         formData.append("trashImage", reportData.trashImage);
       }
 
-      const res = await axios.post("/api/user-dashboard/create", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        withCredentials: true,
-      });
+      const res = await axios.post(
+        `${BACKEND_URL}/api/user-dashboard/create`,
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+          withCredentials: true,
+        }
+      );
 
       const data = res.data;
       if (data.message === "New report created") {

@@ -16,6 +16,7 @@ function FinishOrganizerSignUp() {
 
   const [previewUrl, setPreviewUrl] = useState(null);
   const [message, setMessage] = useState("");
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,10 +40,14 @@ function FinishOrganizerSignUp() {
         formData.append("ktpImage", form.ktpImage);
       }
 
-      const res = await axios.patch(`/api/signup/organizer`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-        withCredentials: true,
-      });
+      const res = await axios.patch(
+        `${BACKEND_URL}/api/signup/organizer`,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
+        }
+      );
 
       const data = res.data;
 

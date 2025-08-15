@@ -43,12 +43,16 @@ function OrganizerSignUp() {
         formData.append("ktpImage", form.ktpImage);
       }
 
-      const result = await axios.post("/api/signup/organizer", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-        withCredentials: true,
-      });
+      const result = await axios.post(
+        `${BACKEND_URL}/api/signup/organizer`,
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+          withCredentials: true,
+        }
+      );
 
       const data = result.data;
       console.log(data.message);
