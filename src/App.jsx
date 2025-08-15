@@ -38,7 +38,7 @@ function LayoutWithLoader() {
     </>
   );
 }
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 function App() {
   const [loadingUser, setLoadingUser] = useState(true);
   const [userData, setUserData] = useState(null);

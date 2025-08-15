@@ -12,7 +12,7 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
   const [kilometer, setKilometer] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const triggerLocationRequest = () => {
     navigator.geolocation.getCurrentPosition(

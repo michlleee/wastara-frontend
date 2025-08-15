@@ -5,7 +5,7 @@ import image from "../assets/bg_sampah5.jpg";
 
 function LoginPage() {
   const navigate = useNavigate();
-  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const [form, setForm] = useState({
     name: "",

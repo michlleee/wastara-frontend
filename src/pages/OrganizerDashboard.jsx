@@ -10,7 +10,7 @@ function OrganizerDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshPickups, setRefreshPickups] = useState(false);
-  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const refreshPickupHandler = () => {
     setRefreshPickups((prev) => !prev);
