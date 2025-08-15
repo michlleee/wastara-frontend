@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 function OrganizerSignUp() {
   const navigate = useNavigate();
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -64,7 +65,7 @@ function OrganizerSignUp() {
   };
 
   const handleGoogleSignup = () => {
-    window.location.href = `http://localhost:3000/auth/google?intent=organizer`;
+    window.location.href = `${BACKEND_URL}/auth/google?intent=organizer`;
   };
 
   return (
@@ -77,8 +78,12 @@ function OrganizerSignUp() {
             className="object-cover w-full h-full absolute inset-0"
           />
           <div className="z-10 text-center p-6 sm:p-12">
-            <h2 className="text-3xl font-bold">Create your organizer account</h2>
-            <p className="mt-2">Be the force behind cleaner, greener communities.</p>
+            <h2 className="text-3xl font-bold">
+              Create your organizer account
+            </h2>
+            <p className="mt-2">
+              Be the force behind cleaner, greener communities.
+            </p>
           </div>
           <div className="absolute inset-0 bg-black opacity-70"></div>
         </div>
@@ -96,7 +101,11 @@ function OrganizerSignUp() {
               strokeWidth="2"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
         </div>

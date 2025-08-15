@@ -12,11 +12,12 @@ const AssignedPickups = ({ organizerId, refreshTrigger }) => {
     gmapsUrl: "",
     reportIds: [],
   });
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   const getExistingReports = async () => {
     try {
       const result = await axios.get(
-        "http://localhost:3000/api/organizer-dashboard/reports",
+        `${BACKEND_URL}/api/organizer-dashboard/reports`,
         { withCredentials: true }
       );
 
@@ -46,7 +47,7 @@ const AssignedPickups = ({ organizerId, refreshTrigger }) => {
   const handleCancel = async (reportId) => {
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/organizer-dashboard/cancel",
+        `${BACKEND_URL}/api/organizer-dashboard/cancel`,
         { reportId },
         { withCredentials: true }
       );
@@ -67,7 +68,7 @@ const AssignedPickups = ({ organizerId, refreshTrigger }) => {
   const handleFinish = async (reportId, userId) => {
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/organizer-dashboard/finish",
+        `${BACKEND_URL}/api/organizer-dashboard/finish`,
         { reportId: reportId, userId: userId },
         { withCredentials: true }
       );
@@ -105,7 +106,9 @@ const AssignedPickups = ({ organizerId, refreshTrigger }) => {
       </div>
       {cluster?.reportIds?.length > 0 && (
         <button
-          onClick={() => window.open(cluster.gmapsUrl, '_blank', 'noopener,noreferrer')}
+          onClick={() =>
+            window.open(cluster.gmapsUrl, "_blank", "noopener,noreferrer")
+          }
           className="
             group/btn
             bg-blue-50
@@ -135,12 +138,12 @@ const AssignedPickups = ({ organizerId, refreshTrigger }) => {
             mb-4
           "
         >
-          <svg 
-            className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:scale-110 transition-transform duration-200" 
-            fill="currentColor" 
+          <svg
+            className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover/btn:scale-110 transition-transform duration-200"
+            fill="currentColor"
             viewBox="0 0 24 24"
           >
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
           </svg>
           Open in Google Maps
         </button>

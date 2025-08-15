@@ -8,12 +8,13 @@ const ActivePickups = ({ getUpdatedReports }) => {
   const [reports, setReports] = useState([]);
   const [currStatus, setCurrStatus] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   const getAllReports = async () => {
     try {
       setIsLoading(true);
       const { data } = await axios.get(
-        "http://localhost:3000/api/user-dashboard/reports",
+        `${BACKEND_URL}/api/user-dashboard/reports`,
         { withCredentials: true }
       );
 
@@ -39,7 +40,7 @@ const ActivePickups = ({ getUpdatedReports }) => {
   const handleCancel = async (reportId) => {
     try {
       const result = await axios.post(
-        "http://localhost:3000/api/user-dashboard/cancel",
+        `${BACKEND_URL}/api/user-dashboard/cancel`,
         { reportId: reportId },
         { withCredentials: true }
       );

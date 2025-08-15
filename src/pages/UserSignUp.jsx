@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 function UserSignUp() {
   const navigate = useNavigate();
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -36,7 +37,7 @@ function UserSignUp() {
   };
 
   const handleGoogleSignup = () => {
-    window.location.href = `http://localhost:3000/auth/google?intent=user`;
+    window.location.href = `${BACKEND_URL}/auth/google?intent=user`;
   };
   return (
     <>
@@ -67,7 +68,11 @@ function UserSignUp() {
               strokeWidth="2"
               viewBox="0 0 24 24"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15 19l-7-7 7-7"
+              />
             </svg>
           </button>
         </div>

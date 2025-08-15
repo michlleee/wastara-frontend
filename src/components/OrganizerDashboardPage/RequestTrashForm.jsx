@@ -12,6 +12,7 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
   const [kilometer, setKilometer] = useState("");
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   const triggerLocationRequest = () => {
     navigator.geolocation.getCurrentPosition(
@@ -37,7 +38,7 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
   const handleGetClusters = async () => {
     try {
       const res = await axios.post(
-        "http://localhost:3000/api/cluster/find",
+        `${BACKEND_URL}/api/cluster/find`,
         {
           lat: lat,
           lng: lon,
@@ -111,7 +112,8 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
             </button>
 
             <p className="text-sm text-gray-600 mt-2">
-              Please enable location access so we can accurately determine your starting point.
+              Please enable location access so we can accurately determine your
+              starting point.
             </p>
 
             {!button ? (
@@ -164,11 +166,7 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
             "Submitting..."
           ) : submitted ? (
             <>
-              <svg
-                className="w-6 h-6"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-              >
+              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
               </svg>
               Success!

@@ -38,14 +38,14 @@ function LayoutWithLoader() {
     </>
   );
 }
-
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 function App() {
   const [loadingUser, setLoadingUser] = useState(true);
   const [userData, setUserData] = useState(null);
 
   const fetchUser = async () => {
     try {
-      const res = await axios.get("http://localhost:3000/api/me", {
+      const res = await axios.get(`${BACKEND_URL}/api/me`, {
         withCredentials: true,
       });
       setUserData(res.data);

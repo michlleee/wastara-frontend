@@ -10,6 +10,7 @@ function OrganizerDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [refreshPickups, setRefreshPickups] = useState(false);
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   const refreshPickupHandler = () => {
     setRefreshPickups((prev) => !prev);
@@ -18,7 +19,7 @@ function OrganizerDashboard() {
   useEffect(() => {
     const fetchOrganizerData = async () => {
       try {
-        const result = await axios.get("http://localhost:3000/api/me", {
+        const result = await axios.get(`${BACKEND_URL}/api/me`, {
           withCredentials: true,
         });
 

@@ -16,6 +16,7 @@ const UserDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reports, setReports] = useState([]);
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   const getUpdates = (updatedReports) => {
     setReports(updatedReports);
@@ -24,7 +25,7 @@ const UserDashboard = () => {
   const getAllReports = async () => {
     try {
       const { data } = await axios.get(
-        "http://localhost:3000/api/user-dashboard/reports",
+        `${BACKEND_URL}/api/user-dashboard/reports`,
         { withCredentials: true }
       );
 
@@ -55,7 +56,7 @@ const UserDashboard = () => {
 
   const fetchUserData = async () => {
     try {
-      const result = await axios.get("http://localhost:3000/api/me", {
+      const result = await axios.get(`${BACKEND_URL}/api/me`, {
         withCredentials: true,
       });
 
