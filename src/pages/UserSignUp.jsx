@@ -30,7 +30,7 @@ function UserSignUp() {
       console.log(data.message);
       if (data.message === "Success") {
         setTimeout(() => {
-          navigate(`/dashboard/${data.user.id}`);
+          navigate(`/dashboard/user`);
         }, 0);
       }
     } catch (error) {
