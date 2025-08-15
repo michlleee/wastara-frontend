@@ -23,7 +23,9 @@ function UserSignUp() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const result = await axios.post(`${BACKEND_URL}/api/signup/users`, form);
+      const result = await axios.post(`${BACKEND_URL}/api/signup/users`, form, {
+        withCredentials: true,
+      });
       const data = result.data;
       console.log(data.message);
       if (data.message === "Success") {
