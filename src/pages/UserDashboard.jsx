@@ -6,7 +6,7 @@ import ActivePickups from "../components/DashboardPage/ActivePickups";
 import ReportNowCard from "../components/DashboardPage/ReportNowCard";
 import UserCard from "../components/DashboardPage/UserProfileCard";
 import happyFaceIcon from "../assets/happyFace.svg";
-import checkMark from "../assets/checkMark.svg";
+import checkMark from "../assets/checkmark.svg";
 import LoadingScreen from "../components/LoadingScreen";
 
 const UserDashboard = () => {
