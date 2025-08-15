@@ -36,9 +36,9 @@ function LoginPage() {
       console.log(user.role);
 
       if (user.role === "organizer") {
-        navigate(`/dashboard/organizer/${user.id}`);
+        navigate(`/dashboard/organizer`);
       } else {
-        navigate(`/dashboard/${user.id}`);
+        navigate(`/dashboard/user`);
       }
     } catch (err) {
       setMessage(err.response?.data?.message || "Something went wrong");
