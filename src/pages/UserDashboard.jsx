@@ -3,11 +3,9 @@ import axios from "axios";
 import Sidebar from "../components/DashboardPage/Sidebar";
 import StatCard from "../components/DashboardPage/StatCard";
 import ActivePickups from "../components/DashboardPage/ActivePickups";
-import MonthlyReportCard from "../components/DashboardPage/MonthlyReportCard";
 import ReportNowCard from "../components/DashboardPage/ReportNowCard";
 import UserCard from "../components/DashboardPage/UserProfileCard";
 import happyFaceIcon from "../assets/happyFace.svg";
-import flagIcon from "../assets/flagIcon.svg";
 import checkMark from "../assets/checkMark.svg";
 import LoadingScreen from "../components/LoadingScreen";
 
