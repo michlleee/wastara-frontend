@@ -18,7 +18,7 @@ import LoadingScreen from "./components/LoadingScreen.jsx";
 import { Toaster } from "react-hot-toast";
 import axios from "axios";
 import ProtectedRoute from "./pages/ProtectedRoute.jsx";
-import GoogleCallbacks from "./pages/GoogleCallbacks.jsx";
+import GoogleCallback from "./pages/GoogleCallbacks.jsx";
 
 function LayoutWithLoader() {
   const location = useLocation();
