@@ -6,6 +6,8 @@ import image from "../assets/bg_sampah5.jpg";
 function LoginPage() {
   const navigate = useNavigate();
   const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+  const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+  const FRONTEND_CALLBACK = "https://wastara-frontend.vercel.app/auth/google/callback";
 
   const [form, setForm] = useState({
     name: "",
@@ -47,9 +49,31 @@ function LoginPage() {
     }
   };
 
+  // const handleGoogleLogin = () => {
+    // window.location.href = `${BACKEND_URL}/auth/google`;
+
+  // };
   const handleGoogleLogin = () => {
-    window.location.href = `${BACKEND_URL}/auth/google`;
+    // carry the selected role to the backend via `state`
+    const OAUTH_STATE = role; // "user" or "organizer"
+
+    const params = new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      redirect_uri: FRONTEND_CALLBACK,
+      response_type: "code",
+      scope: "openid email profile",
+      include_granted_scopes: "true",
+      access_type: "offline", // optional: request refresh_token on first consent
+      prompt: "consent",      // optional: force consent to ensure refresh_token
+      state: OAUTH_STATE,
+    });
+
+    window.location.assign(
+      `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`
+    );
   };
+
+  
 
   return (
     <>
