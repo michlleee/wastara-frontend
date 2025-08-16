@@ -71,7 +71,10 @@ function App() {
             path="/signup/organizer/finish"
             element={<FinishOrganizerSignUp />}
           />
-          <Route path="/login" element={<LoginPage />} />
+          <Route
+            path="/login"
+            element={<LoginPage setUserData={setUserData} />}
+          />
 
           {/* PLS PROTECT THESE ROUTES! TT */}
           <Route
