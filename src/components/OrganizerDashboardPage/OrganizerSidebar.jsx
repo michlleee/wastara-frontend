@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SidebarIcon from "../DashboardPage/SidebarIcon";
+import wastaraLogo from "../../assets/wastara_logo_small.svg";
 import { useNavigate } from "react-router-dom";
 import LogoutIcon from "../LogoutIcon";
 
@@ -41,7 +41,9 @@ const OrganizerSidebar = () => {
           flex flex-col w-20 bg-gradient-to-b from-black via-gray-900 to-black p-4 items-center h-screen justify-between shadow-2xl border-r border-gray-800/50 backdrop-blur-sm relative overflow-hidden
           left-0 top-0 z-[55] 
           transition-transform duration-300 ease-in-out
-          ${isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0
+          ${
+            isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          } md:translate-x-0
         `}
         style={{
           position: "fixed",
@@ -78,7 +80,7 @@ const OrganizerSidebar = () => {
             {/* Logo with orange gradient */}
             <div className="w-14 h-14 bg-gradient-to-br from-orange-400 via-orange-500 to-orange-600 rounded-2xl flex items-center justify-center shadow-xl hover:shadow-orange-500/30 transition-all duration-500 hover:scale-110 ring-2 ring-orange-500/30 hover:ring-orange-400/50 hover:rotate-3">
               <img
-                src="../../src/assets/wastara_logo_small.svg"
+                src={wastaraLogo}
                 alt="Wastara Logo"
                 className="w-10 h-10 group-hover:scale-110 transition-transform duration-300"
               />
@@ -88,7 +90,6 @@ const OrganizerSidebar = () => {
             {/* Rotating orange ring */}
             <div className="absolute -inset-1 border-2 border-orange-400/20 rounded-2xl group-hover:border-orange-400/40 transition-colors duration-300 group-hover:animate-spin"></div>
           </div>
-
         </div>
 
         {/* Bottom section */}
