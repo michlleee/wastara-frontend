@@ -76,6 +76,7 @@ function App() {
           <Route path="/dashboard/user" element={<UserDashboard />} />
           <Route path="/dashboard/organizer" element={<OrganizerDashboard />} />
           <Route path="/dashboard/user/report" element={<AddReport />} />
+          <Route path="/auth/google/callback" element={<GoogleCallback/>} />
         </Route>
 
         {/* PLS PROTECT THESE ROUTES! TT */}
