@@ -45,21 +45,18 @@ function App() {
 
   const fetchUser = async () => {
     try {
-      console.log("🔍 Fetching user data...");
       const res = await axios.get(`${BACKEND_URL}/api/me`, {
         withCredentials: true,
       });
-      console.log("✅ User data fetched:", res.data);
       setUserData(res.data);
     } catch (err) {
-      console.log("❌ User fetch failed:", err.response?.data || err.message);
       setUserData(null);
     } finally {
       setLoadingUser(false);
     }
   };
   useEffect(() => {
-    console.log(BACKEND_URL);
+    // console.log(BACKEND_URL);
     fetchUser();
   }, []);
   return (
