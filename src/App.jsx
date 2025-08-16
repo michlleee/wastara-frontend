@@ -43,6 +43,10 @@ function App() {
   const [loadingUser, setLoadingUser] = useState(true);
   const [userData, setUserData] = useState(null);
 
+  const handleUser = (user) => {
+    setUserData(user);
+  };
+
   const fetchUser = async () => {
     try {
       const res = await axios.get(`${BACKEND_URL}/api/me`, {
@@ -73,7 +77,7 @@ function App() {
           />
           <Route
             path="/login"
-            element={<LoginPage setUserData={setUserData} />}
+            element={<LoginPage handleUser={handleUser} />}
           />
 
           {/* PLS PROTECT THESE ROUTES! TT */}

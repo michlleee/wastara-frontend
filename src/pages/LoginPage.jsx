@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import image from "../assets/bg_sampah5.jpg";
 
-function LoginPage({ setUserData }) {
+function LoginPage({ handleUser }) {
   const navigate = useNavigate();
   const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -34,7 +34,7 @@ function LoginPage({ setUserData }) {
 
       // Role-based redirect
       console.log(user.role);
-      setUserData(user);
+      handleUser(user);
       if (user.role === "organizer") {
         console.log("redirection to organizer dashboard successful");
         navigate(`/dashboard/organizer`);
