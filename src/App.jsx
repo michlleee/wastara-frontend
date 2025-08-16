@@ -76,9 +76,13 @@ function App() {
             element={<FinishOrganizerSignUp />}
           />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/dashboard/user" element={<UserDashboard />} />
+          <Route path="/dashboard/organizer" element={<OrganizerDashboard />} />
+          <Route path="/dashboard/user/report" element={<AddReport />} />
+        </Route>
 
-          {/* PLS PROTECT THESE ROUTES! TT */}
-          <Route
+        {/* PLS PROTECT THESE ROUTES! TT */}
+        {/* <Route
             path="/dashboard/user"
             element={
               <ProtectedRoute
@@ -114,7 +118,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-        </Route>
+        </Route> */}
       </Routes>
     </BrowserRouter>
   );
