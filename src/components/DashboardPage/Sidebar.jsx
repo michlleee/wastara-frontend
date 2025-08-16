@@ -1,5 +1,6 @@
 import { useState } from "react";
 import SidebarIcon from "./SidebarIcon";
+import logoWastara from "../../assets/wastara_logo_small.svg";
 import LogoutIcon from "../LogoutIcon";
 import { useNavigate } from "react-router-dom";
 
@@ -77,7 +78,7 @@ const Sidebar = () => {
           <div className="group cursor-pointer relative">
             <div className="w-14 h-14 bg-gradient-to-br from-emerald-400 via-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center shadow-xl hover:shadow-emerald-500/30 transition-all duration-500 hover:scale-110 ring-2 ring-emerald-500/30 hover:ring-emerald-400/50 hover:rotate-3">
               <img
-                src="../../src/assets/wastara_logo_small.svg"
+                src={logoWastara}
                 alt="Wastara Logo"
                 className="w-10 h-10 group-hover:scale-110 transition-transform duration-300"
               />

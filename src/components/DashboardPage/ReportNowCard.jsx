@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import wastaraLogo from "../../assets/wastara_logo_small.svg";
 
 const ReportNowCard = () => {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ const ReportNowCard = () => {
         <div className="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-300 group-hover:scale-105 border border-green-200">
           <div className="relative z-10 w-10 h-10 flex items-center justify-center">
             <img
-              src="/src/assets/wastara_logo_small.svg"
+              src={wastaraLogo}
               alt="Wastara Mascot"
               className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
             />
