@@ -36,8 +36,10 @@ function LoginPage() {
       console.log(user.role);
 
       if (user.role === "organizer") {
+        console.log("redirection to organizer dashboard successful");
         navigate(`/dashboard/organizer`);
-      } else {
+      } else if (user.role === "user") {
+        console.log("redirection to user dashboard successful");
         navigate(`/dashboard/user`);
       }
     } catch (err) {
