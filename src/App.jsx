@@ -57,7 +57,6 @@ function App() {
     }
   };
   useEffect(() => {
-    // console.log(BACKEND_URL);
     fetchUser();
   }, []);
   return (
