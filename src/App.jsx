@@ -79,7 +79,6 @@ function App() {
           <Route path="/auth/google/callback" element={<GoogleCallback />} />
         </Route>
 
-        {/* PLS PROTECT THESE ROUTES*/}
         {/* <Route
             path="/dashboard/user"
             element={
