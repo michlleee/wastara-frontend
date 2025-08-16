@@ -27,7 +27,7 @@ function UserSignUp() {
         withCredentials: true,
       });
       const data = result.data;
-      console.log(data.message);
+      //console.log(data.message);
       if (data.message === "Success") {
         setTimeout(() => {
           navigate(`/dashboard/user`);

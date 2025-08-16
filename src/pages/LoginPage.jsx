@@ -33,13 +33,13 @@ function LoginPage() {
       const { user } = response.data;
 
       // Role-based redirect
-      console.log(user.role);
+      //console.log(user.role);
 
       if (user.role === "organizer") {
-        console.log("redirection to organizer dashboard successful");
+        //console.log("redirection to organizer dashboard successful");
         navigate(`/dashboard/organizer`);
       } else if (user.role === "user") {
-        console.log("redirection to user dashboard successful");
+        //console.log("redirection to user dashboard successful");
         navigate(`/dashboard/user`);
       }
     } catch (err) {
