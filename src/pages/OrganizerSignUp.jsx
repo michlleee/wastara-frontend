@@ -71,6 +71,7 @@ function OrganizerSignUp() {
   // const handleGoogleSignup = () => {
   //   window.location.href = `${BACKEND_URL}/auth/google?intent=organizer`;
   // };
+  const FRONTEND_CALLBACK = "https://wastara-frontend.vercel.app/auth/google/callback";
   const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
   const OAUTH_STATE = "organizer";
 
