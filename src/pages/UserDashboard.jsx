@@ -8,6 +8,7 @@ import UserCard from "../components/DashboardPage/UserProfileCard";
 import happyFaceIcon from "../assets/happyFace.svg";
 import checkMark from "../assets/checkmark.svg";
 import LoadingScreen from "../components/LoadingScreen";
+import toast from "react-hot-toast";
 
 const UserDashboard = () => {
   const [userData, setUserData] = useState(null);
