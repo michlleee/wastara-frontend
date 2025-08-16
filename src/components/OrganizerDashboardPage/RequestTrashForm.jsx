@@ -47,7 +47,7 @@ const RequestTrashForm = ({ refreshPickupHandler }) => {
         },
         { withCredentials: true }
       );
-      console.log("Cluster result:", res.data);
+      // console.log("Cluster result:", res.data);
       refreshPickupHandler();
     } catch (err) {
       console.error("Error fetching clusters:", err);
