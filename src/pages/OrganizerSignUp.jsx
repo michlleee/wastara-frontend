@@ -76,16 +76,14 @@ function OrganizerSignUp() {
   const OAUTH_STATE = "organizer";
 
   const handleGoogleSignup = () => {
-
-
     const params = new URLSearchParams({
       client_id: GOOGLE_CLIENT_ID,
       redirect_uri: FRONTEND_CALLBACK,
       response_type: "code",
       scope: "openid email profile",
       include_granted_scopes: "true",
-      access_type: "offline", // optional: get refresh token
-      prompt: "consent",      // optional: force consent each time
+      access_type: "offline",
+      prompt: "consent",
       state: OAUTH_STATE,
     });
 
