@@ -68,8 +68,28 @@ function OrganizerSignUp() {
     }
   };
 
+  // const handleGoogleSignup = () => {
+  //   window.location.href = `${BACKEND_URL}/auth/google?intent=organizer`;
+  // };
+  const OAUTH_STATE = "organizer";
+
   const handleGoogleSignup = () => {
-    window.location.href = `${BACKEND_URL}/auth/google?intent=organizer`;
+
+
+    const params = new URLSearchParams({
+      client_id: GOOGLE_CLIENT_ID,
+      redirect_uri: FRONTEND_CALLBACK,
+      response_type: "code",
+      scope: "openid email profile",
+      include_granted_scopes: "true",
+      access_type: "offline", // optional: get refresh token
+      prompt: "consent",      // optional: force consent each time
+      state: OAUTH_STATE,
+    });
+
+    window.location.assign(
+      `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`
+    );
   };
 
   return (
