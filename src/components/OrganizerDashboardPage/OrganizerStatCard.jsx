@@ -9,7 +9,6 @@ const StatCard = ({ title, value, unit, icon = null, bgColor = null }) => {
       }
     >
       <div className="absolute inset-0 bg-gradient-to-br from-amber-600/5 to-amber-700/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-
       <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-amber-600/10 to-transparent rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-700"></div>
 
       <div className="relative z-10">
@@ -25,11 +24,11 @@ const StatCard = ({ title, value, unit, icon = null, bgColor = null }) => {
             {unit}
           </span>
         </div>
+      </div>
 
-        <div className="absolute bottom-4 right-4 group-hover:scale-125 group-hover:rotate-12 transition-transform duration-500">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-500 border-2 border-amber-500/30 group-hover:border-amber-400/50">
-            <div className="text-white scale-110">{icon}</div>
-          </div>
+      <div className="absolute bottom-4 right-4 group-hover:scale-125 group-hover:rotate-12 transition-transform duration-500">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-500 border-2 border-amber-500/30 group-hover:border-amber-400/50">
+          <div className="text-white scale-110">{icon}</div>
         </div>
       </div>
 
@@ -37,5 +36,3 @@ const StatCard = ({ title, value, unit, icon = null, bgColor = null }) => {
     </div>
   );
 };
-
-export default StatCard;
