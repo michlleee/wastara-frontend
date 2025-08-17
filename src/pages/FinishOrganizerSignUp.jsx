@@ -1,11 +1,12 @@
 import { useState } from "react";
 import axios from "axios";
-import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import image from "../assets/bg_sampah6.jpg";
+import toast from "react-hot-toast";
 
 function FinishOrganizerSignUp() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const [form, setForm] = useState({
@@ -31,6 +32,7 @@ function FinishOrganizerSignUp() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       const formData = new FormData();
       formData.append("organizationName", form.organizationName);
@@ -51,6 +53,7 @@ function FinishOrganizerSignUp() {
       const data = res.data;
 
       if (data.message === "Success") {
+        toast.success("Sign up successful!");
         setTimeout(() => {
           navigate(`/dashboard/organizer/`);
         }, 0);
@@ -59,6 +62,8 @@ function FinishOrganizerSignUp() {
       setMessage(res.data.message);
     } catch (err) {
       setMessage(err.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -156,9 +161,15 @@ function FinishOrganizerSignUp() {
 
             <button
               type="submit"
-              className="w-full bg-green-600 text-white font-semibold py-2 rounded-md hover:bg-green-700 transition"
+              disabled={loading}
+              className={`w-full font-semibold py-2 rounded-md transition 
+              ${
+                loading
+                  ? "bg-gray-400 cursor-not-allowed"
+                  : "bg-green-600 hover:bg-green-700 text-white"
+              }`}
             >
-              Submit
+              {loading ? "Submitting..." : "Submit"}
             </button>
           </form>
         </div>
