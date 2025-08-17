@@ -68,7 +68,7 @@ function OrganizerDashboard() {
             <OrganizerStatCard
               title="Pickups Completed:"
               value={organizerData.pickupCount}
-              unit="trashes"
+              unit="pickups"
               icon={
                 <img
                   className="w-5 h-5"
