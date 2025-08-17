@@ -118,7 +118,7 @@ const UserDashboard = () => {
                         className="w-5 h-5"
                         draggable="false"
                         src={checkMark}
-                        alt="flag icon"
+                        alt="checkmark icon"
                       />
                     }
                   />

@@ -4,6 +4,8 @@ import OrganizerSidebar from "../components/OrganizerDashboardPage/OrganizerSide
 import OrganizerProfileCard from "../components/DashboardPage/OrganizerProfileCard";
 import AssignedPickups from "../components/OrganizerDashboardPage/AssignedPickups";
 import RequestTrashForm from "../components/OrganizerDashboardPage/RequestTrashForm";
+import OrganizerStatCard from "../components/OrganizerDashboardPage/OrganizerStatCard";
+import checkMark from "../assets/checkmark.svg";
 
 function OrganizerDashboard() {
   const [organizerData, setOrganizerData] = useState(null);
@@ -63,6 +65,19 @@ function OrganizerDashboard() {
                 refreshTrigger={refreshPickups}
               />
             </div>
+            <OrganizerStatCard
+              title="Pickups Completed:"
+              value={organizerData.pickupCount}
+              unit="trashes"
+              icon={
+                <img
+                  className="w-5 h-5"
+                  draggable="false"
+                  src={checkMark}
+                  alt="checkmark icon"
+                />
+              }
+            />
           </div>
         </div>
       </div>
