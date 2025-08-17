@@ -1,4 +1,4 @@
-export default OrganizerStatCard = ({
+const OrganizerStatCard = ({
   title,
   value,
   unit,
@@ -42,3 +42,4 @@ export default OrganizerStatCard = ({
     </div>
   );
 };
+export default OrganizerStatCard;
