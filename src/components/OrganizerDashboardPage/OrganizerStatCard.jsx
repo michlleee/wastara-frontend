@@ -1,4 +1,10 @@
-const StatCard = ({ title, value, unit, icon = null, bgColor = null }) => {
+export default OrganizerStatCard = ({
+  title,
+  value,
+  unit,
+  icon = null,
+  bgColor = null,
+}) => {
   return (
     <div
       className="bg-gradient-to-br from-white to-gray-50 p-6 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-200 hover:border-amber-600/30 relative overflow-hidden group hover:scale-[1.03] min-h-[160px] flex flex-col justify-center backdrop-blur-sm"

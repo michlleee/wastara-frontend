@@ -5,7 +5,7 @@ import OrganizerProfileCard from "../components/DashboardPage/OrganizerProfileCa
 import AssignedPickups from "../components/OrganizerDashboardPage/AssignedPickups";
 import RequestTrashForm from "../components/OrganizerDashboardPage/RequestTrashForm";
 import OrganizerStatCard from "../components/OrganizerDashboardPage/OrganizerStatCard";
-import checkMark from "../assets/checkmark.svg";
+import checkMark from "../assets/checkmark-seal-svgrepo-com.svg";
 
 function OrganizerDashboard() {
   const [organizerData, setOrganizerData] = useState(null);
