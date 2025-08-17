@@ -2,12 +2,11 @@ import { useState } from "react";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import image from "../assets/bg_sampah6.jpg"; 
+import image from "../assets/bg_sampah6.jpg";
 
 function FinishOrganizerSignUp() {
   const navigate = useNavigate();
-  const { mongoId } = useParams();
-  console.log(mongoId);
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
   const [form, setForm] = useState({
     whatsappNumber: "",
@@ -40,10 +39,14 @@ function FinishOrganizerSignUp() {
         formData.append("ktpImage", form.ktpImage);
       }
 
-      const res = await axios.patch(`/api/signup/organizer`, formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-        withCredentials: true,
-      });
+      const res = await axios.patch(
+        `${BACKEND_URL}/api/signup/organizer`,
+        formData,
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
+        }
+      );
 
       const data = res.data;
 
@@ -68,12 +71,16 @@ function FinishOrganizerSignUp() {
           className="object-cover w-full h-full absolute inset-0"
         />
         <div className="z-10 text-center p-6 sm:p-12">
-          <h2 className="text-3xl font-bold">Complete Your Organizer Profile</h2>
-          <p className="mt-2">Help us verify your account to start organizing pickups.</p>
+          <h2 className="text-3xl font-bold">
+            Complete Your Organizer Profile
+          </h2>
+          <p className="mt-2">
+            Help us verify your account to start organizing pickups.
+          </p>
         </div>
         <div className="absolute inset-0 bg-black opacity-70" />
       </div>
-      
+
       <div className="w-full sm:w-1/2 flex items-center justify-center p-6 sm:p-12 bg-gradient-to-t from-[#99c994ff] via-white to-white min-h-[calc(100dvh-12rem)] sm:min-h-[100dvh]">
         <div className="w-full max-w-md">
           {message && <p className="text-red-500 mb-4">{message}</p>}
@@ -106,7 +113,10 @@ function FinishOrganizerSignUp() {
             </div>
 
             <div>
-              <label htmlFor="ktpImage" className="block text-sm font-medium text-gray-700 mb-1">
+              <label
+                htmlFor="ktpImage"
+                className="block text-sm font-medium text-gray-700 mb-1"
+              >
                 Upload KTP
               </label>
 
