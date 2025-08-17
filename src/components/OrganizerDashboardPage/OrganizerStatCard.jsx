@@ -1,33 +1,39 @@
 const StatCard = ({ title, value, unit, icon = null, bgColor = null }) => {
   return (
     <div
-      className="relative overflow-hidden p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 group hover:scale-[1.03] min-h-[140px] flex flex-col justify-center bg-white/80 backdrop-blur-sm"
+      className="bg-gradient-to-br from-amber-50 to-amber-100 p-6 rounded-2xl text-center shadow-lg hover:shadow-2xl transition-all duration-500 border border-amber-200 relative overflow-hidden group hover:scale-[1.03] min-h-[160px] flex flex-col justify-center backdrop-blur-sm"
       style={
         bgColor
           ? { background: `linear-gradient(135deg, ${bgColor}, ${bgColor}dd)` }
           : {}
       }
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-amber-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl" />
+      <div className="absolute inset-0 bg-gradient-to-br from-amber-600/10 to-amber-700/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
 
-      <p className="text-sm sm:text-base font-semibold text-gray-700 mb-3 px-2">
-        {title}
-      </p>
+      <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-amber-600/20 to-transparent rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-700"></div>
 
-      <div className="mb-4">
-        <p className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
-          {value}
+      <div className="relative z-10">
+        <p className="text-sm sm:text-base font-semibold text-gray-700 mb-4 leading-tight px-2 group-hover:text-amber-800 transition-colors duration-300">
+          {title}
         </p>
-        <span className="text-xs sm:text-sm font-medium text-gray-500 mt-1 block">
-          {unit}
-        </span>
-      </div>
 
-      <div className="absolute bottom-4 right-4 group-hover:scale-110 transition-transform duration-300">
-        <div className="w-10 h-10 sm:w-12 sm:h-12 bg-amber-100 rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300 border border-amber-200">
-          {icon}
+        <div className="mb-4">
+          <p className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-600 to-amber-700 bg-clip-text text-transparent leading-none group-hover:from-amber-700 group-hover:to-amber-800 transition-all duration-300">
+            {value}
+          </p>
+          <span className="text-sm sm:text-base font-medium text-gray-600 mt-2 block group-hover:text-amber-700 transition-colors duration-300">
+            {unit}
+          </span>
+        </div>
+
+        <div className="absolute bottom-4 right-4 group-hover:scale-125 group-hover:rotate-12 transition-transform duration-500">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-amber-600 to-amber-700 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-500 border-2 border-amber-500/30 group-hover:border-amber-400/50">
+            <div className="text-white scale-110">{icon}</div>
+          </div>
         </div>
       </div>
+
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out"></div>
     </div>
   );
 };
