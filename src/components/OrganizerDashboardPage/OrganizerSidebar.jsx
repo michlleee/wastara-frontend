@@ -14,7 +14,6 @@ const OrganizerSidebar = () => {
 
   return (
     <>
-      {/* Mobile Hamburger Button */}
       {!isMobileMenuOpen && (
         <button
           onClick={toggleMobileMenu}
