@@ -46,9 +46,9 @@ function UserSignUp() {
 
   // Use your deployed frontend callback path
   // (must match the one you added in Google Cloud console)
-  const FRONTEND_CALLBACK = "https://wastara-frontend.vercel.app/auth/google/callback";
+  const FRONTEND_CALLBACK =
+    "https://wastara-frontend.vercel.app/auth/google/callback";
 
-  // Optional: carry intent so backend knows if it's user or organizer
   const OAUTH_STATE = "user";
 
   const handleGoogleSignup = () => {
@@ -59,7 +59,7 @@ function UserSignUp() {
       scope: "openid email profile",
       include_granted_scopes: "true",
       access_type: "offline", // optional: get refresh token
-      prompt: "consent",      // optional: force consent each time
+      prompt: "consent", // optional: force consent each time
       state: OAUTH_STATE,
     });
 
