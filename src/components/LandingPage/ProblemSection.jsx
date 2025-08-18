@@ -23,10 +23,7 @@ const ProblemSection = () => {
       <div className="relative flex flex-col sm:flex-row sm:justify-center sm:items-start gap-16 sm:gap-24 overflow-hidden py-8 sm:py-16">
 
         {/* desktop lines */}
-        <div className="hidden sm:block absolute top-2/5 -translate-y-2.5 left-0 w-full h-[2px] bg-[#6D9D58] z-0" />
-
-        {/* mobile lines */}
-        <div className="sm:hidden absolute left-1/4 -translate-x-1.5 top-0 h-full w-[2px] bg-[#6D9D58] z-0" />
+        <div className="hidden sm:block absolute top-2/5 md:-translate-y-7 lg:-translate-y-2 left-0 w-full h-[2px] bg-[#6D9D58] z-0" />
 
         {problemData.map((item, index) => (
           <div
